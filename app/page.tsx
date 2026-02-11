@@ -34,7 +34,7 @@ export default function Home() {
       inputRef.current!.value = "";
     }
   }
-  console.log(todos);
+
   return (
     <div
       className="max-w-md mx-auto bg-white shadow-lg rounded-lg overflow-hidden mt-32 py-4 px-4"

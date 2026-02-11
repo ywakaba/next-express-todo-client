@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { TodoType } from '../types';
-import useSWR from 'swr';
 import { useTodos } from '../hooks/useTodos';
 import { API_URL } from '@/constants/url';
 
@@ -8,21 +7,14 @@ type TodoProps = {
   todo: TodoType;
 }
 const Todo = ({ todo }: TodoProps) => {
-  // console.log('外道');
-  // console.log(todo);
   async function fetcher(key: string) {
     return fetch(key).then((res) => res.json());
   }
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editedTitle, setEditedTitle] = useState<string>(todo.title);
   const { todos, isLoading, error, mutate } = useTodos();
-  // const { data, isLoading, error, mutate } = useSWR(
-  //   "http://localhost:8080/allTodos",
-  //   fetcher
-  // )
 
   const handleEdit = async () => {
-  console.log('外道');
     setIsEditing(!isEditing);
     if (isEditing) {
       const response = await fetch(`${API_URL}/editTodo/${todo.id}`, {
@@ -36,15 +28,11 @@ const Todo = ({ todo }: TodoProps) => {
           todo.id === editedTodo.id ? editedTodo : todo
         )
         mutate(updatedTodos);
-        // setEditedTitle("");
       }
     }
   }
 
   const handleDelete = async (id: number) => {
-  console.log('外道');
-    // setIsEditing(!isEditing);
-    // if (isEditing) {
       const response = await fetch(`${API_URL}/deleteTodo/${todo.id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json"},
